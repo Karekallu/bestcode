@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FlexiPage xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Home page showing all Opportunities with Stage filter</description>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentName>c:opportunityTable</componentName>
+                <identifier>c_opportunityTable</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>one:homeTemplate</name>
+        <type>Region</type>
+    </flexiPageRegions>
+    <masterLabel>Opportunity Home Page</masterLabel>
+    <template>
+        <name>one:homeTemplate</name>
+    </template>
+    <type>HomePage</type>
+</FlexiPage>

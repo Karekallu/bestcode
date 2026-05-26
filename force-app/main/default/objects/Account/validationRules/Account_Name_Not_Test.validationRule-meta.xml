@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Account_Name_Not_Test</fullName>
+    <active>true</active>
+    <description>Prevents Account Name from being set to 'Test'</description>
+    <errorConditionFormula>UPPER(Name) = "TEST"</errorConditionFormula>
+    <errorMessage>Account Name cannot be 'Test'. Please enter a valid account name.</errorMessage>
+</ValidationRule>

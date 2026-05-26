@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <description>Before-save record-triggered flow on Account (Create only). Appends NEW + the current timestamp millis as a unique number to the Account Name before the record is saved.</description>
+    <interviewLabel>Update Account Names With NEW Number {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Update Account Names With NEW Number</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>176</locationX>
+        <locationY>48</locationY>
+        <connector>
+            <targetReference>Append_NEW_Number_To_Name</targetReference>
+        </connector>
+        <object>Account</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+
+    <!-- Formula: build the new name with NEW + current datetime as unique number -->
+    <formulas>
+        <name>NewAccountName</name>
+        <dataType>String</dataType>
+        <expression>{!$Record.Name} &amp; " NEW" &amp; TEXT(YEAR(TODAY())) &amp; TEXT(MONTH(TODAY())) &amp; TEXT(DAY(TODAY())) &amp; TEXT(HOUR(TIMEVALUE(NOW()))) &amp; TEXT(MINUTE(TIMEVALUE(NOW()))) &amp; TEXT(SECOND(TIMEVALUE(NOW())))</expression>
+    </formulas>
+
+    <!-- Assign updated Name directly on $Record -->
+    <assignments>
+        <name>Append_NEW_Number_To_Name</name>
+        <label>Append NEW Number To Name</label>
+        <locationX>176</locationX>
+        <locationY>168</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Name</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>NewAccountName</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+
+</Flow>

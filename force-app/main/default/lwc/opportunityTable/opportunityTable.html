@@ -1,0 +1,53 @@
+<template>
+    <lightning-card title="Opportunities" icon-name="standard:opportunity">
+        <div class="slds-p-around_medium">
+
+            <!-- Status Filter -->
+            <div class="slds-grid slds-gutters slds-m-bottom_medium">
+                <div class="slds-col slds-size_1-of-3">
+                    <lightning-combobox
+                        name="statusFilter"
+                        label="Filter by Stage"
+                        placeholder="-- All Stages --"
+                        value={selectedStage}
+                        options={stageOptions}
+                        onchange={handleStageChange}>
+                    </lightning-combobox>
+                </div>
+            </div>
+
+            <!-- Loading Spinner -->
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+            </template>
+
+            <!-- Error -->
+            <template if:true={error}>
+                <div class="slds-text-color_error slds-m-bottom_small">
+                    {error}
+                </div>
+            </template>
+
+            <!-- Opportunities Table -->
+            <template if:false={isLoading}>
+                <template if:true={hasRecords}>
+                    <lightning-datatable
+                        key-field="Id"
+                        data={filteredOpportunities}
+                        columns={columns}
+                        hide-checkbox-column>
+                    </lightning-datatable>
+                    <div class="slds-m-top_small slds-text-color_weak slds-text-body_small">
+                        Showing {filteredOpportunities.length} of {opportunities.length} records
+                    </div>
+                </template>
+                <template if:false={hasRecords}>
+                    <div class="slds-illustration slds-illustration_small slds-m-top_medium">
+                        <p class="slds-text-color_weak">No opportunities found for the selected stage.</p>
+                    </div>
+                </template>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>
