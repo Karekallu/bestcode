@@ -1,7 +1,7 @@
 /**
  * @class       OpportunityStatusUpdateScheduler
  * @description Schedulable class that fires OpportunityStatusUpdateBatch
- *              every day at 2 AM CET (01:00 UTC).
+ *              every day at 4 AM CET (03:00 UTC).
  *
  *              To activate, run this once in Anonymous Apex:
  *              ─────────────────────────────────────────────────────────────
@@ -13,10 +13,10 @@
  *                  System.abortJob(ct.Id);
  *              }
  *
- *              // Schedule: every day at 01:00 UTC  (= 02:00 CET)
+ *              // Schedule: every day at 03:00 UTC  (= 04:00 CET)
  *              System.schedule(
  *                  'OpportunityStatusUpdateScheduler',
- *                  '0 0 1 * * ?',
+ *                  '0 0 3 * * ?',
  *                  new OpportunityStatusUpdateScheduler()
  *              );
  *              ─────────────────────────────────────────────────────────────
